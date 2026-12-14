@@ -1,11 +1,24 @@
+/* =========================================================
+   Campus Life Super App - script.js
+   One shared script for every page. Each page's <body> has a
+   data-page attribute ("home", "events", "dining", "map"), and
+   the page router at the bottom runs only the setup that page needs.
+   ========================================================= */
 
+/* ---------------------------------------------------------
+   1. CAMPUS SETTINGS
+   The lat/lng is used by the weather API and to center the map.
+   --------------------------------------------------------- */
 const CAMPUS = {
   name: "Campus",
   lat: 32.32267,
   lng: -90.17995,
 };
 
-
+/* ---------------------------------------------------------
+   2. SAMPLE DATA
+   Sample events, buildings, and dining halls (stand-ins for live campus feeds).
+   --------------------------------------------------------- */
 
 // Helper: returns a YYYY-MM-DD string for "today + offset days",
 // so the sample events always look current.
@@ -17,8 +30,6 @@ function dateFromToday(offset) {
   return `${d.getFullYear()}-${month}-${day}`;
 }
 
-// Campus buildings. Coordinates are offsets around CAMPUS so the pins
-// land near your campus center; replace with real coordinates later.
 // Campus buildings. The "id" is how events and dining halls link to a building,
 // so ids must match exactly (no spaces). Use real coordinates when you have them;
 // placeholders use small offsets from CAMPUS so they still land on campus.
@@ -54,6 +65,9 @@ const DINING_HALLS = [
   { name: "Rec Center Smoothie Bar",      location: "rec",     open: 10,  close: 18, diets: ["vegetarian", "vegan", "gluten-free"],          menu: "Smoothies, protein bowls, wraps" },
 ];
 
+/* ---------------------------------------------------------
+   3. HELPER FUNCTIONS (shared by every page)
+   --------------------------------------------------------- */
 
 // Turns "2026-12-05" into "Sat, Dec 5" for display.
 function formatDate(isoDate) {
@@ -86,7 +100,9 @@ function highlightCurrentNav() {
   });
 }
 
-
+/* ---------------------------------------------------------
+   4. HOME PAGE
+   --------------------------------------------------------- */
 
 // API #1: Open-Meteo (free, no API key). Fetches current weather
 // for the campus coordinates and shows it in the weather card.
@@ -243,8 +259,9 @@ function initEvents() {
   });
 }
 
-
-/* Dining Page*/
+/* ---------------------------------------------------------
+   6. DINING PAGE
+   --------------------------------------------------------- */
 
 // Returns true if the hall is open at the current local time.
 function isOpenNow(hall) {
@@ -307,7 +324,9 @@ function initDining() {
   });
 }
 
-
+/* ---------------------------------------------------------
+   7. MAP PAGE (Leaflet + OpenStreetMap)
+   --------------------------------------------------------- */
 
 let campusMap;               // the Leaflet map object
 const markers = {};          // building id -> Leaflet marker
