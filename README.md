@@ -2,7 +2,7 @@
 
 A multi-page web app that brings everyday college tools into one place: campus weather, upcoming events, dining hall hours, and an interactive campus map.
 
-> **Status:** MVP (rough draft). Core pages, navigation, styling, and the first API integrations are working. Sample data stands in for live campus feeds.
+> **Status:** Final release. All four pages, navigation, styling, and API integrations are working. Sample data stands in for live campus feeds.
 
 **Live site:** https://jhooper97.github.io/CampusLife/
 
@@ -50,7 +50,6 @@ Pages link to each other: an event or dining hall's **View on map** button opens
   |-style.css
 |-js
   |-script.js
-|-images
 |-index.html
 |-events.html
 |-dining.html
@@ -62,7 +61,7 @@ Pages link to each other: an event or dining hall's **View on map** button opens
 
 **Run locally**
 
-1. Clone the repo: `git clone YOUR_REPO_URL_HERE`
+1. Clone the repo: `git clone https://github.com/Jhooper97/CampusLife.git`
 2. Open the folder in VS Code: `cd CampusLife && code .`
 3. Open `index.html` in a browser (or use the VS Code **Live Server** extension).
 
@@ -73,7 +72,7 @@ Pages link to each other: an event or dining hall's **View on map** button opens
 1. Push to the `main` branch.
 2. On GitHub, go to **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. The site will be live at `https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/` within a few minutes. It redeploys every time you push to `main`.
+4. The site will be live at `https://jhooper97.github.io/CampusLife/` within a few minutes. It redeploys every time you push to `main`.
 
 ## Future Improvements
 
